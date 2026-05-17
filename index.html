@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Med Tracker</title>
+    <meta name="description" content="A simple app to track medications.">
+    <meta name="theme-color" content="#4f46e5">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://ui-avatars.com/api/?name=MT&background=4f46e5&color=fff&size=192">
+    
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Icons (Phosphor Icons for a clean, modern look) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <!-- Header & User Switcher -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="user-selector" id="user-selector" tabindex="0">
+                    <img src="https://ui-avatars.com/api/?name=Dad&background=4f46e5&color=fff&rounded=true&bold=true" alt="User Avatar" class="user-avatar" id="current-user-avatar">
+                    <div class="user-info">
+                        <span class="greeting">Hello,</span>
+                        <h1 class="user-name" id="current-user-name">Dad</h1>
+                    </div>
+                    <i class="ph ph-caret-down selector-icon"></i>
+                </div>
+                
+                <button class="icon-btn settings-btn" id="settings-btn" aria-label="Settings">
+                    <i class="ph ph-gear"></i>
+                </button>
+            </div>
+            
+            <!-- User Dropdown Menu -->
+            <div class="user-dropdown hidden" id="user-dropdown">
+                <ul class="user-list" id="user-list">
+                    <!-- Populated by JS -->
+                </ul>
+                <button class="add-user-btn" id="add-user-btn">
+                    <i class="ph ph-plus-circle"></i>
+                    Add New User
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <h2>Daily Medications</h2>
+                    <span class="med-count" id="med-count">0 Meds</span>
+                </div>
+                <button class="icon-btn action-btn" id="export-pdf-btn" aria-label="Export to PDF" title="Export to PDF">
+                    <i class="ph ph-share-network"></i>
+                </button>
+            </div>
+            
+            <div class="medication-list" id="medication-list">
+                <!-- Populated by JS -->
+            </div>
+        </main>
+        
+        <!-- Floating Action Button -->
+        <button class="fab" id="fab-add-med" aria-label="Add Medication">
+            <i class="ph ph-plus"></i>
+        </button>
+
+        <!-- Add Medication Modal -->
+        <div class="modal-overlay hidden" id="add-med-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Medication</h3>
+                    <button class="icon-btn close-modal" id="close-modal-btn">
+                        <i class="ph ph-x"></i>
+                    </button>
+                </div>
+                <form id="add-med-form">
+                    <div class="input-group">
+                        <label for="med-name">Medication Name & Dosage</label>
+                        <input type="text" id="med-name" placeholder="e.g. Singulair 10mg" required autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Frequency</label>
+                        <div class="frequency-chips">
+                            <label class="chip">
+                                <input type="radio" name="med-frequency" value="Once a day" checked>
+                                <span>1x Daily</span>
+                            </label>
+                            <label class="chip">
+                                <input type="radio" name="med-frequency" value="Twice a day">
+                                <span>2x Daily</span>
+                            </label>
+                            <label class="chip">
+                                <input type="radio" name="med-frequency" value="Three times a day">
+                                <span>3x Daily</span>
+                            </label>
+                            <label class="chip">
+                                <input type="radio" name="med-frequency" value="As needed">
+                                <span>As needed</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="primary-btn">Save Medication</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay hidden" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="icon-btn close-modal" id="close-settings-btn">
+                        <i class="ph ph-x"></i>
+                    </button>
+                </div>
+                
+                <div class="settings-section">
+                    <h4>Appearance</h4>
+                    <div class="setting-item">
+                        <span>Dark Mode</span>
+                        <label class="switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h4>Manage Users</h4>
+                    <div class="manage-users-list" id="manage-users-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
