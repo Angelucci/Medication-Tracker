@@ -32,7 +32,7 @@
                 <div class="user-selector" id="user-selector" tabindex="0">
                     <img src="https://ui-avatars.com/api/?name=Dad&background=4f46e5&color=fff&rounded=true&bold=true" alt="User Avatar" class="user-avatar" id="current-user-avatar">
                     <div class="user-info">
-                        <span class="greeting">Hello,</span>
+                        <span class="greeting" data-i18n="hello">Hello,</span>
                         <h1 class="user-name" id="current-user-name">Dad</h1>
                     </div>
                     <i class="ph ph-caret-down selector-icon"></i>
@@ -50,7 +50,7 @@
                 </ul>
                 <button class="add-user-btn" id="add-user-btn">
                     <i class="ph ph-plus-circle"></i>
-                    Add New User
+                    <span data-i18n="addNewUser">Add New User</span>
                 </button>
             </div>
         </header>
@@ -59,7 +59,7 @@
         <main class="main-content">
             <div class="section-header">
                 <div class="section-title-group">
-                    <h2>Daily Medications</h2>
+                    <h2 data-i18n="dailyMeds">Daily Medications</h2>
                     <span class="med-count" id="med-count">0 Meds</span>
                 </div>
                 <button class="icon-btn action-btn" id="export-pdf-btn" aria-label="Export to PDF" title="Export to PDF">
@@ -81,40 +81,40 @@
         <div class="modal-overlay hidden" id="add-med-modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Add Medication</h3>
+                    <h3 data-i18n="addMedication">Add Medication</h3>
                     <button class="icon-btn close-modal" id="close-modal-btn">
                         <i class="ph ph-x"></i>
                     </button>
                 </div>
                 <form id="add-med-form">
                     <div class="input-group">
-                        <label for="med-name">Medication Name & Dosage</label>
-                        <input type="text" id="med-name" placeholder="e.g. Singulair 10mg" required autocomplete="off">
+                        <label for="med-name" data-i18n="medNameDosage">Medication Name & Dosage</label>
+                        <input type="text" id="med-name" placeholder="e.g. Singulair 10mg" required autocomplete="off" data-i18n-placeholder="placeholderMed">
                     </div>
                     
                     <div class="input-group">
-                        <label>Frequency</label>
+                        <label data-i18n="frequency">Frequency</label>
                         <div class="frequency-chips">
                             <label class="chip">
                                 <input type="radio" name="med-frequency" value="Once a day" checked>
-                                <span>1x Daily</span>
+                                <span data-i18n="freq1x">1x Daily</span>
                             </label>
                             <label class="chip">
                                 <input type="radio" name="med-frequency" value="Twice a day">
-                                <span>2x Daily</span>
+                                <span data-i18n="freq2x">2x Daily</span>
                             </label>
                             <label class="chip">
                                 <input type="radio" name="med-frequency" value="Three times a day">
-                                <span>3x Daily</span>
+                                <span data-i18n="freq3x">3x Daily</span>
                             </label>
                             <label class="chip">
                                 <input type="radio" name="med-frequency" value="As needed">
-                                <span>As needed</span>
+                                <span data-i18n="freqAsNeeded">As needed</span>
                             </label>
                         </div>
                     </div>
                     
-                    <button type="submit" class="primary-btn">Save Medication</button>
+                    <button type="submit" class="primary-btn" data-i18n="saveMedication">Save Medication</button>
                 </form>
             </div>
         </div>
@@ -123,16 +123,23 @@
         <div class="modal-overlay hidden" id="settings-modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3>Settings</h3>
+                    <h3 data-i18n="settings">Settings</h3>
                     <button class="icon-btn close-modal" id="close-settings-btn">
                         <i class="ph ph-x"></i>
                     </button>
                 </div>
                 
                 <div class="settings-section">
-                    <h4>Appearance</h4>
+                    <h4 data-i18n="appearance">Appearance</h4>
                     <div class="setting-item">
-                        <span>Dark Mode</span>
+                        <span data-i18n="language">Language</span>
+                        <select id="language-select" class="language-select">
+                            <option value="en">English</option>
+                            <option value="es-PR">Español (PR)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <span data-i18n="darkMode">Dark Mode</span>
                         <label class="switch">
                             <input type="checkbox" id="theme-toggle">
                             <span class="slider round"></span>
@@ -141,7 +148,7 @@
                 </div>
 
                 <div class="settings-section">
-                    <h4>Manage Users</h4>
+                    <h4 data-i18n="manageUsers">Manage Users</h4>
                     <div class="manage-users-list" id="manage-users-list">
                         <!-- Populated by JS -->
                     </div>
